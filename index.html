@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 Годом, любимая семья!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #1a0505;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: url('bg.jpeg') center / cover no-repeat;
+            filter: blur(20px) brightness(0.5);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('bg.jpeg') center / contain no-repeat;
+            z-index: -1;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        #intro-screen {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 100%;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .gift-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        h1 {
+            font-family: 'Segoe Script', 'Comic Sans MS', 'Snell Roundhand', cursive;
+            font-size: 2.5rem;
+            color: #ffd166;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1rem;
+            color: #e8f5e9;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d62828, #9b2226);
+            color: #fff;
+            border: 2px solid #ffd166;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(214, 40, 40, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 209, 102, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        #card-screen {
+            display: none;
+            opacity: 0;
+            z-index: 10;
+            background: url('card-bg.jpeg') center / cover;
+            color: #2b2d42;
+            padding: 35px 25px;
+            border-radius: 24px;
+            border: 4px solid #ffd166;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            transition: opacity 0.8s ease;
+        }
+
+        #card-screen h2 {
+            font-family: 'Segoe Script', 'Comic Sans MS', 'Snell Roundhand', cursive;
+            font-size: 2.6rem;
+            color: #1b4332;
+            margin-bottom: 15px;
+        }
+
+        #card-screen p {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+
+
+        .photo-frame {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #ffd166;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .prediction-box {
+            background: #f4f1de;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px dashed #d62828;
+        }
+
+        #prediction-text {
+            font-weight: 600;
+            color: #1b4332;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .btn-small {
+            background: #1b4332;
+            border-color: #ffd166;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .signature {
+            font-family: 'Segoe Script', 'Comic Sans MS', 'Snell Roundhand', cursive;
+            font-size: 1.8rem;
+            color: #9b2226;
+            margin-top: 15px;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="confetti"></canvas>
+    <div id="intro-screen">
+        <div class="gift-icon">🎁</div>
+        <h1>Для самых лучших наших родных!</h1>
+        <p>Здесь спрятано особенное новогоднее поздравление и небольшой сюрприз на 2027 год!</p>
+        <button class="btn" onclick="openCard()">Открыть поздравление ✨</button>
+    </div>
+
+    <div id="card-screen">
+        <h2>С Новым 2027 Годом! 🎄</h2>
+        <p>Дорогие наши родные! Где бы мы ни находились в эту новогоднюю ночь — за одним столом или за сотни километров
+            друг от друга — мы всегда чувствуем ваше тепло, поддержку и любовь.</p>
+        <p>Пусть 2027 год сотрёт все расстояния, подарит нам крепкое здоровье, побольше поводов для радостных встреч,
+            семейного уюта и исполнения самых заветных желаний!</p>
+
+        <div class="prediction-box">
+            <div id="prediction-text">Нажмите на кнопку, чтобы узнать, что ждёт нас в 2027 году!</div>
+            <button class="btn btn-small" onclick="getPrediction()">Узнать предсказание 🔮</button>
+        </div>
+
+        <div class="signature">С любовью, ваши Леонид и Екатерина Кабак ❤️</div>
+    </div>
+
+    <script>
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.innerHTML = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 10000);
+        }
+        setInterval(createSnow, 250);
+
+        const predictions = [
+            "✈️ Неожиданное и очень яркое совместное путешествие!",
+            "🍰 Год, полный уютных семейных ужинов и вкусных пирогов!",
+            "🎉 Событие, которым вся семья будет гордиться весь год!",
+            "💪 Богатырское здоровье и море энергии у каждого из нас!",
+            "🎁 Приятный сюрприз в доме, о котором вы давно мечтали!",
+            "☀️ Поездка туда, где много солнца, смеха и тёплых воспоминаний!",
+            "📸 В семейном альбоме появится десяток фотографий, глядя на которые будет хотеться улыбаться!",
+            "❤️ Год подарит повод по-настоящему гордиться успехами друг друга!",
+            "🌟 Самое заветное желание, загаданное под бой курантов, сбудется раньше, чем вы ожидаете!",
+            "🤝 Любые задачи в новом году будут решаться легко, потому что мы — лучшая команда!",
+            "🍊 Запас мандаринов, вкусного чая и хорошего настроения в нашем доме не иссякнет весь год!",
+            "🛋️ В 2027 году у каждого наконец-то найдётся время на ленивое воскресенье под пледом с любимым фильмом!",
+            "💰 Семейный бюджет приятно удивит неожиданными бонусами и удачными покупками!",
+            "😴 Все в семье будут высыпаться, а будильники по утрам станут звучать гораздо дружелюбнее!",
+        ];
+
+        function getPrediction() {
+            const textEl = document.getElementById('prediction-text');
+            const random = predictions[Math.floor(Math.random() * predictions.length)];
+            textEl.style.opacity = 0;
+            setTimeout(() => {
+                textEl.innerText = random;
+                textEl.style.opacity = 1;
+            }, 150);
+            launchConfetti();
+        }
+
+        function openCard() {
+            const intro = document.getElementById('intro-screen');
+            const card = document.getElementById('card-screen');
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                card.style.display = 'block';
+                setTimeout(() => card.style.opacity = '1', 50);
+                launchConfetti();
+            }, 500);
+        }
+
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+
+        function launchConfetti() {
+            const colors = ['#ffd166', '#d62828', '#06d6a0', '#ffffff', '#ff9f1c'];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.7) * 14,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 100
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.25;
+                p.life--;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+                if (p.life <= 0) particles.splice(index, 1);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+
+</html>
